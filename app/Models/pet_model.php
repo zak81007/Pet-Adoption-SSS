@@ -9,6 +9,8 @@ class pet_model extends Model
 {
     use HasFactory;
 
+    protected $table = "Pets";
+
     protected $fillable = [
         'Name',
         'Species',
