@@ -25,6 +25,12 @@ class PetAdoptionController extends Controller
         return view('Homepage', compact('pets'));
     }
 
+    public function showPetDetails($id){
+        $pet = pet_model::findOrFail($id);
+
+        return view('Pet_Details', compact('pet'));
+    }
+
     public function showAddPet()
     {
         return view('Add_Pet');

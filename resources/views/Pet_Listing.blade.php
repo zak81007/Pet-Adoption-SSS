@@ -8,6 +8,7 @@
             <th>Image</th>
             <th>Adopted By</th>
             <th>Edit</th>
+            <th>View</th>
         </tr>
     </thead>
 
@@ -23,6 +24,7 @@
                         <button type="button">Edit</button>
                     </a>
                 </td>
+                <td><button><a href="{{ route('Pet_Details', $pet->id) }}">View</a></button></td>
             </tr>
         @endforeach
     </tbody>
