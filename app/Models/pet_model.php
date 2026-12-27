@@ -10,6 +10,7 @@ class pet_model extends Model
     use HasFactory;
 
     protected $table = "Pets";
+    public $timestamps = false;
 
     protected $fillable = [
         'Name',

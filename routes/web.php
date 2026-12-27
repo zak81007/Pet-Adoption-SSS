@@ -14,7 +14,8 @@ use App\Http\Controllers\PetAdoptionController;
 |
 */
 
-Route::get('/', [PetAdoptionController::class,'showTopPets'])->name('Homepage');
+Route::get('/', [PetAdoptionController::class, 'showTopPets'])->name('Homepage');
+Route::get('/Pet_Listing', [PetAdoptionController::class, 'showAllPets'])->name('Pet_Listing');
 
-Route::get('/Homepage', [PetAdoptionController::class,'showTopPets'])->name('Homepage');
-Route::get('/Pet_Listing', [PetAdoptionController::class,'showAllPets'])->name('Pet_Listing');
+Route::get('/Add_Pet', [PetAdoptionController::class, 'showAddPet'])->name('Add_Pet');
+Route::post('/Add_Pet', [PetAdoptionController::class, 'addPet'])->name('Add_Pet.store');
