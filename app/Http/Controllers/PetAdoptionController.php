@@ -16,4 +16,10 @@ class PetAdoptionController extends Controller
 
         return view('Pet_Listing', compact('pets'));
     }
+
+    public function showTopPets(){
+        $pets = pet_model::limit(3)->get();
+
+        return view('Homepage', compact('pets'));
+    }
 }

@@ -1,3 +1,15 @@
+@include('layouts.header')
+
 <div>
-    <!-- Smile, breathe, and go slowly. - Thich Nhat Hanh -->
+    <h2>Pretty Paws Adoption Center</h2>
+    <table>
+        <tr>
+            @foreach ($pets as $pet)
+                <td>
+                    <img src="{{ $pet->Image }}" width="100px" height="200px"/>
+                    <p>{{ $pet->Name }}</p>
+                </td>
+            @endforeach
+        </tr>
+    </table>
 </div>

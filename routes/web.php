@@ -14,8 +14,7 @@ use App\Http\Controllers\PetAdoptionController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PetAdoptionController::class,'showTopPets'])->name('Homepage');
 
+Route::get('/Homepage', [PetAdoptionController::class,'showTopPets'])->name('Homepage');
 Route::get('/Pet_Listing', [PetAdoptionController::class,'showAllPets'])->name('Pet_Listing');
