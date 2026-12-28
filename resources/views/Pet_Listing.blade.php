@@ -9,6 +9,7 @@
             <th>Adopted By</th>
             <th>Edit</th>
             <th>View</th>
+            <th>Adopt</th>
         </tr>
     </thead>
 
@@ -27,6 +28,11 @@
                 <td>
                     <a href="{{ route('Pet_Details', $pet->id) }}">
                         <button>View</button>
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ route('Adoption_Application', $pet->id) }}">
+                        <button>Adopt Now</button>
                     </a>
                 </td>
             </tr>

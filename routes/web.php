@@ -23,3 +23,11 @@ Route::post('/Add_Pet', [PetAdoptionController::class, 'addPet'])->name('Add_Pet
 
 Route::get('/Edit_Pet/{id}', [PetAdoptionController::class, 'showEditPet'])->name('Edit_Pet');
 Route::post('/Edit_Pet/{id}', [PetAdoptionController::class,'editPet'])->name('Edit_Pet.update');
+
+Route::get('/Adoption_Application/{id}', [PetAdoptionController::class,'showApplication'])->name('Adoption_Application');
+Route::post('/Adoption_Application/{id}', [PetAdoptionController::class, 'application'])->name('Adoption_Application.store');
+
+Route::get('/Applications_Page', [PetAdoptionController::class, 'showApplications'])->name('Applications_Page');
+Route::post('/Applications_Page/{id}/{status}', [PetAdoptionController::class, 'updateApplication'])
+    ->whereIn('status', ['Approved', 'Rejected'])
+    ->name('Applications_Page.update');

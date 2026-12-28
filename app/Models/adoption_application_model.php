@@ -9,18 +9,23 @@ class adoption_application_model extends Model
 {
     use HasFactory;
 
+    protected $table = 'Adoption_Applications';
+    public $timestamps = false;
+
     protected $fillable = [
-        'Pet_Id',
-        'Adopter_Id',
-        'Status',
-        'Reason',
+        'Pet_Id', 
+        'Adopter_Id', 
+        'Status', 
+        'Reason'
     ];
 
-    public function adopters(){
-        return $this->hasOne(adopter_model::class);
+    public function adopter()
+    {
+        return $this->belongsTo(adopter_model::class, 'Adopter_Id');
     }
 
-    public function pets(){
-        return $this->hasOne(pet_model::class);
+    public function pet()
+    {
+        return $this->belongsTo(pet_model::class, 'Pet_Id');
     }
 }

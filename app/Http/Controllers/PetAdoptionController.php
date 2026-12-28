@@ -13,7 +13,8 @@ class PetAdoptionController extends Controller
 {
     public function showAllPets()
     {
-        $pets = pet_model::all();
+        $pets = pet_model::where('Adoption_Status', '!=', 'Adopted')
+            ->get();
 
         return view('Pet_Listing', compact('pets'));
     }
@@ -42,6 +43,13 @@ class PetAdoptionController extends Controller
         $pet = pet_model::findOrFail($id);
 
         return view('Edit_Pet', compact('pet'));
+    }
+
+    public function showApplication($id){
+        $pet = pet_model::findOrFail($id);
+        abort_unless($pet->Adoption_Status === 'Available', 404);
+
+        return view('Adoption_Application', compact('pet'));
     }
 
     private function validatePet(Request $request)
@@ -86,4 +94,62 @@ class PetAdoptionController extends Controller
 
         return redirect()->route('Show_Pet_Details', $pet->getKey());
     }
+
+    public function application(Request $request, $id){
+        $pet = pet_model::findOrFail($id);
+        abort_unless($pet->Adoption_Status === 'Available', 404);
+
+        $data = $request->validate([
+            'Name' => 'required',
+            'Email' => 'required|email',
+            'Phone' => 'required',
+            'Address' => 'required',
+            'Reason' => 'required',
+        ]);
+
+        $adopter = adopter_model::firstOrCreate(['Email' => $data['Email']], $data);
+
+        adoption_application_model::create([
+            'Pet_Id' => $pet->getKey(),
+            'Adopter_Id' => $adopter->getKey(),
+            'Status' => 'Pending',
+            'Reason' => $data['Reason'],
+        ]);
+
+        return redirect()->route('Pet_Details', $pet->getKey())
+            ->with('success', 'Application sent!');
+    }
+
+    public function showApplications()
+{
+    $applications = adoption_application_model::with(['pet', 'adopter'])->get();
+
+    return view('Applications_Page', compact('applications'));
+}
+
+public function updateApplication($id, $status)
+{
+    $application = adoption_application_model::findOrFail($id);
+    abort_unless($application->Status === 'Pending', 403);
+
+    if ($status === 'Approved') {
+        abort_if($application->pet->Adoption_Status === 'Adopted', 403);
+
+        $application->pet->update([
+            'Adoption_Status' => 'Adopted',
+            'Adopted_By' => $application->adopter->Name,
+        ]);
+
+        // reject everyone else waiting for this pet
+        adoption_application_model::where('Pet_Id', $application->Pet_Id)
+            ->where('Status', 'Pending')
+            ->whereKeyNot($application->getKey())
+            ->update(['Status' => 'Rejected']);
+    }
+
+    $application->update(['Status' => $status]);
+
+    return back();
+}
+
 }
