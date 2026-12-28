@@ -20,3 +20,6 @@ Route::get('/Pet_Details/{id}', [PetAdoptionController::class,'showPetDetails'])
 
 Route::get('/Add_Pet', [PetAdoptionController::class, 'showAddPet'])->name('Add_Pet');
 Route::post('/Add_Pet', [PetAdoptionController::class, 'addPet'])->name('Add_Pet.store');
+
+Route::get('/Edit_Pet/{id}', [PetAdoptionController::class, 'showEditPet'])->name('Edit_Pet');
+Route::post('/Edit_Pet/{id}', [PetAdoptionController::class,'editPet'])->name('Edit_Pet.update');

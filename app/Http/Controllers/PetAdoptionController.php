@@ -25,7 +25,8 @@ class PetAdoptionController extends Controller
         return view('Homepage', compact('pets'));
     }
 
-    public function showPetDetails($id){
+    public function showPetDetails($id)
+    {
         $pet = pet_model::findOrFail($id);
 
         return view('Pet_Details', compact('pet'));
@@ -56,13 +57,31 @@ class PetAdoptionController extends Controller
         return back()->with('success', 'Pet added!');
     }
 
-    public function showEditPet()
+    public function showEditPet($id)
     {
-        return view('Edit_Pet');
+        $pet = pet_model::findOrFail($id);
+
+        return view('Edit_Pet', compact('pet'));
     }
 
-    public function editPet(Request $request)
+    public function editPet(Request $request, $id)
     {
+        $data = $request->validate([
+            'Name' => 'required',
+            'Species' => 'required|in:Dog,Cat',
+            'Breed' => 'required',
+            'Age' => 'required|integer|min:0',
+            'Gender' => 'required|in:Male,Female',
+            'Description' => 'required',
+            'Image' => 'required|url',
+            'Adoption_Status' => 'required|in:Available,Pending,Adopted',
+            'Adopted_By' => 'nullable',
+            'Arrived_Here' => 'required|date',
+        ]);
 
+        $pet = pet_model::findOrFail($id);
+        $pet->update($data);
+
+        return redirect()->route('Pet_Details', $pet->id);
     }
 }

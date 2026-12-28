@@ -2,8 +2,8 @@
 <br><br>
 
 <form action="{{ route('Edit_Pet.update', $pet->getKey()) }}" method="POST">
-    @method('PUT')
-
+    @csrf
+    
     @foreach ($errors->all() as $error)
         <p>{{ $error }}</p>
     @endforeach

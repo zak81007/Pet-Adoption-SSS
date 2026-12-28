@@ -21,10 +21,14 @@
                 <td>{{ $pet->Adopted_By }}</td>
                 <td>
                     <a href="{{ url('/Edit_Pet', $pet->getKey()) }}">
-                        <button type="button">Edit</button>
+                        <button>Edit</button>
                     </a>
                 </td>
-                <td><button><a href="{{ route('Pet_Details', $pet->id) }}">View</a></button></td>
+                <td>
+                    <a href="{{ route('Pet_Details', $pet->id) }}">
+                        <button>View</button>
+                    </a>
+                </td>
             </tr>
         @endforeach
     </tbody>
