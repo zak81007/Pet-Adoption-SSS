@@ -9,6 +9,9 @@ class cat_model extends Model
 {
     use HasFactory;
 
+    protected $table = 'cats';
+    public $timestamps = false;
+
     protected $fillable = [
         'Pet_ID',
         'Indoor_Only',

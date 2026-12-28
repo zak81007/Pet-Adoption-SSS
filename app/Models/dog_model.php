@@ -9,6 +9,9 @@ class dog_model extends Model
 {
     use HasFactory;
 
+    protected $table = 'dogs';
+    public $timestamps = false;
+
     protected $fillable = [
         'Pet_ID',
         'Training_Level',

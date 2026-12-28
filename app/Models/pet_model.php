@@ -25,11 +25,24 @@ class pet_model extends Model
         'Arrived_Here'
     ];
 
-    public function Dogs(){
-        return $this->hasMany(dog_model::class);
+    public function dog()
+    {
+        return $this->hasOne(dog_model::class, 'Pet_ID');
     }
 
-    public function Cats(){
-        return $this->hasMany(cat_model::class);
+    public function cat()
+    {
+        return $this->hasOne(cat_model::class, 'Pet_ID');
+    }
+
+    public function saveDetails(array $data)
+    {
+        if ($data['Species'] === 'Dog') {
+            $this->cat()->delete();
+            $this->dog()->updateOrCreate([], $data);
+        } else {
+            $this->dog()->delete();
+            $this->cat()->updateOrCreate([], $data);
+        }
     }
 }

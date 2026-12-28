@@ -7,6 +7,34 @@
         </tr>
     </thead>
 
+    @if ($pet->Species === 'Cat' && $pet->cat)
+        <tr>
+            <th>Indoor Only</th>
+            <td>{{ $pet->cat->Indoor_Only ? 'Yes' : 'No' }}</td>
+        </tr>
+        <tr>
+            <th>Litter Trained</th>
+            <td>{{ $pet->cat->Litter_Trained ? 'Yes' : 'No' }}</td>
+        </tr>
+        <tr>
+            <th>Temperament</th>
+            <td>{{ $pet->cat->Temperament }}</td>
+        </tr>
+    @elseif ($pet->Species === 'Dog' && $pet->dog)
+        <tr>
+            <th>Training Level</th>
+            <td>{{ $pet->dog->Training_Level }}</td>
+        </tr>
+        <tr>
+            <th>Exercise Needs</th>
+            <td>{{ $pet->dog->Excercise_Needs }}</td>
+        </tr>
+        <tr>
+            <th>Good With Children</th>
+            <td>{{ $pet->dog->Good_With_Children ? 'Yes' : 'No' }}</td>
+        </tr>
+    @endif
+
     <tbody>
         <tr>
             <td colspan="2"><img src="{{ $pet->Image }}" alt="{{ $pet->Name }}" width="300"></td>
