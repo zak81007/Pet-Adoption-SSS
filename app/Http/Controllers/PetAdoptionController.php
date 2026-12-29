@@ -22,7 +22,9 @@ class PetAdoptionController extends Controller
 
     public function showTopPets()
     {
-        $pets = pet_model::limit(3)->get();
+        $pets = pet_model::where('Adoption_Status', '!=', 'Adopted')
+            ->limit(3)
+            ->get();
 
         return view('Homepage', compact('pets'));
     }
