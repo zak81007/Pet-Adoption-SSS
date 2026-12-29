@@ -31,3 +31,5 @@ Route::get('/Applications_Page', [PetAdoptionController::class, 'showApplication
 Route::post('/Applications_Page/{id}/{status}', [PetAdoptionController::class, 'updateApplication'])
     ->whereIn('status', ['Approved', 'Rejected'])
     ->name('Applications_Page.update');
+
+Route::delete('/Delete_Pet/{id}', [PetAdoptionController::class, 'DeletePet'])->name('Delete_Pet');

@@ -10,6 +10,7 @@
             <th>Edit</th>
             <th>View</th>
             <th>Adopt</th>
+            <th>Delete</th>
         </tr>
     </thead>
 
@@ -34,6 +35,14 @@
                     <a href="{{ route('Adoption_Application', $pet->id) }}">
                         <button>Adopt Now</button>
                     </a>
+                </td>
+                <td>
+                    <form action="{{ route('Delete_Pet', $pet->getKey()) }}" method="POST"
+                        onsubmit="return confirm('Are you sure you want to delete this pet?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Delete</button>
+                    </form>
                 </td>
             </tr>
         @endforeach

@@ -8,6 +8,7 @@ use App\Models\adoption_application_model;
 use App\Models\cat_model;
 use App\Models\dog_model;
 use App\Models\pet_model;
+use function Laravel\Prompts\alert;
 
 class PetAdoptionController extends Controller
 {
@@ -151,5 +152,18 @@ public function updateApplication($id, $status)
 
     return back();
 }
+
+    public function DeletePet($id)
+    {
+        $pet = pet_model::findOrFail($id);
+
+        $pet->dog()->delete();
+        $pet->cat()->delete();
+        adoption_application_model::where('Pet_Id', $pet->getKey())->delete();
+
+        $pet->delete();
+
+        return back()->with('success', 'Pet deleted!');
+    }
 
 }
